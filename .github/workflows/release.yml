@@ -1,14 +1,28 @@
 name: Release
+# Started by the cli release (repository_dispatch always runs on the default
+# branch) or by hand from master. The prod environment only allows master and
+# holds CHOCO_API_KEY.
 on:
   workflow_dispatch:
   repository_dispatch:
     types: [infracost_choco]
 
+permissions:
+  contents: read
+
 jobs:
   build-v1:
     name: Release Infracost CLI v1 choco
     runs-on: windows-latest
+    environment: prod
     steps:
+      - name: Check the ref
+        shell: bash
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/master" ]; then
+            echo "::error::Releases run on master, not $GITHUB_REF"; exit 1
+          fi
+
       - uses: actions/checkout@v2
       - name: Generate & push
         run: infracost1/build.ps1
