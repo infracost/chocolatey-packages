@@ -1,4 +1,4 @@
-# Builds, tests and pushes the dram choco package for $env:DRAM_VERSION (e.g. v0.2.0).
+# Builds and tests the dram choco package for $env:DRAM_VERSION (e.g. v0.2.0).
 # The URL and checksum come from that version's downloads.json snapshot, which no later release changes.
 $ErrorActionPreference = 'Stop'
 
@@ -44,6 +44,3 @@ if ("dram version $version" -ne $out) {
 Write-Host "$(get-date) - Test install of dram passed --version check: $($out)"
 
 Get-ChildItem *.nupkg
-Write-Host "$(get-date) - Pushing to Chocolatey"
-choco push "dram.$bareVersion.nupkg" -s https://push.chocolatey.org/ --api-key=$env:CHOCO_API_KEY
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
