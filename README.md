@@ -16,7 +16,7 @@ We update the [chocolatey package](https://community.chocolatey.org/packages/inf
 
 2. Follow the rest of our [Quick Start guide](https://www.infracost.io/docs/).
 
-To install [dram](https://github.com/infracost/dram), run `choco install dram`, then `dram setup`. The package installs the Claude Code plugin to `C:\Program Files\Dram`. The dram release starts the `Release dram` workflow with the new version.
+To install [dram](https://github.com/infracost/dram), run `choco install dram`, then `dram setup`. The package installs the Claude Code plugin to `C:\Program Files\Dram`. Each stable dram release starts the `Release dram` workflow with the new version; previews (such as `v0.2.0-preview.1`) are not published to Chocolatey.
 
 ## Contributing
 
