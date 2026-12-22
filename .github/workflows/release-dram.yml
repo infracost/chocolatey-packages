@@ -1,0 +1,66 @@
+name: Release dram
+# Started by the dram release with client_payload.version (repository_dispatch
+# always runs on the default branch) or by hand from master. The prod
+# environment only allows master and holds CHOCO_API_KEY; only the publish job
+# sees it, so the smoke-tested dram binary never runs next to the key.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "dram version to package, e.g. v0.2.0"
+        type: string
+        required: true
+  repository_dispatch:
+    types: [dram_choco]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-dram
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  build:
+    name: Build dram choco
+    runs-on: windows-latest
+    steps:
+      - name: Check the ref
+        shell: bash
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/master" ]; then
+            echo "::error::Releases run on master, not $GITHUB_REF"; exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Generate & test
+        run: dram/build.ps1
+        env:
+          DRAM_VERSION: ${{ inputs.version || github.event.client_payload.version }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dram-nupkg
+          path: dram.*.nupkg
+          if-no-files-found: error
+
+  publish:
+    name: Push dram choco
+    needs: build
+    runs-on: windows-latest
+    environment: prod
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dram-nupkg
+
+      - name: Push
+        run: |
+          choco push (Get-Item dram.*.nupkg).Name -s https://push.chocolatey.org/ --api-key=$env:CHOCO_API_KEY
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        env:
+          CHOCO_API_KEY: ${{ secrets.CHOCO_API_KEY }}

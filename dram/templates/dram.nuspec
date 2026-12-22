@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+	<metadata>
+		<id>dram</id>
+		<version>{PLACEHOLDER_VERSION}</version>
+		<packageSourceUrl>https://github.com/infracost/chocolatey-packages</packageSourceUrl>
+		<owners>infracost</owners>
+		<title>Dram</title>
+		<authors>Infracost</authors>
+		<projectUrl>https://www.infracost.io/docs/dram/</projectUrl>
+		<iconUrl>https://rawcdn.githack.com/infracost/chocolatey-packages/master/media/icon.png</iconUrl>
+		<licenseUrl>https://github.com/infracost/dram/blob/main/LICENSE</licenseUrl>
+		<projectSourceUrl>https://github.com/infracost/dram</projectSourceUrl>
+		<docsUrl>https://www.infracost.io/docs/dram/</docsUrl>
+		<bugTrackerUrl>https://github.com/infracost/dram/issues</bugTrackerUrl>
+		<tags>dram infracost claude claude-code ai coding-agent cost</tags>
+		<summary>Review your local AI coding agent history and get changes that make your AI use faster or cheaper.</summary>
+		<description>
+			dram reviews your local AI coding agent history and recommends changes that make your AI use faster or cheaper.
+
+			The package installs the dram Claude Code plugin and its marketplace to C:\Program Files\Dram and puts dram on the PATH. Run `dram setup` after install. To turn the plugin on for an organization, add the keys from C:\Program Files\Dram\managed-settings.example.json to your Claude Code managed settings.
+		</description>
+		<releaseNotes>https://github.com/infracost/dram/releases</releaseNotes>
+	</metadata>
+	<files>
+		<file src="tools\**" target="tools" />
+	</files>
+</package>
